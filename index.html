@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-0+xJqrNXdf51t6mmCOHqUBr++4mM1wjpNsX+DjSVsNQ='; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-GMRUsI26tfgzMmPALnphD2xTmRNdfs0h/C/WWovyUqY='; font-src data:">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -39,7 +39,10 @@ ul.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; padding: 1.25rem;
   display: flex; flex-direction: column; }
-.card h2 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.3; color: var(--accent); }
+ul.cards + ul.cards, ul.cards + section.group, section.group + ul.cards, section.group + section.group {
+  margin-top: 2rem; }
+h2.group { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.3; }
+.card h2, .card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.3; color: var(--accent); }
 .card p { margin: 0 0 0.75rem; }
 .card .meta { color: var(--muted); font-size: 0.9rem; }
 .card .actions { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -65,20 +68,8 @@ stáhněte: soubor se otevře v prohlížeči i bez připojení.</p>
 <ul class="cards">
 <li class="card"><h2>Inkrema: cvičení na projektor (beta)</h2>
 <p>Cvičení z banky Inkremy pro celou třídu na projektoru: gramatika, chyby z češtiny, slovní zásoba a tabule. Stránka je zamčená heslem, které učitelé dostávají osobně.</p>
-<p class="meta">Beta, verze z 29. 11. 2026 (0b10d7b) · Úlohy navrhla AI, schválil učitel</p>
+<p class="meta">Beta, verze z 30. 11. 2026 (f7695bf) · Úlohy navrhla AI, schválil učitel</p>
 <p class="actions"><a class="open" href="beta.html">Otevřít</a> <a class="download" href="beta.html" download>Stáhnout pro offline</a></p></li>
-<li class="card"><h2>Maturita: ústní témata z angličtiny</h2>
-<p>Témata ústní maturity se vzorovou odpovědí, slovní zásobou s výslovností, otázkami a frázemi.</p>
-<p class="meta">Beta, verze z 29. 11. 2026 (0b10d7b) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</p>
-<p class="actions"><a class="open" href="maturita-temata.html">Otevřít</a> <a class="download" href="maturita-temata.html" download>Stáhnout pro offline</a></p></li>
-<li class="card"><h2>Maturita: ústní témata pro SŠ obchodní, SŠ cestovního ruchu, Gymnázium Jírovcova, Gymnázium J. V. Jirsíka a Biskupské gymnázium (České Budějovice)</h2>
-<p>Témata podle seznamů pěti škol na rok 2026/2027: vzorová odpověď, slovní zásoba s výslovností, otázky a fráze; u SŠ obchodní a SŠ cestovního ruchu ve verzi B1 i B2, u gymnázií B2.</p>
-<p class="meta">Beta, verze z 29. 11. 2026 (0b10d7b) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</p>
-<p class="actions"><a class="open" href="maturita-skoly.html">Otevřít</a> <a class="download" href="maturita-skoly.html" download>Stáhnout pro offline</a></p></li>
-<li class="card"><h2>Popis a srovnání obrázků</h2>
-<p>Popis obrázku (B1) a srovnání dvojice obrázků (B2): zadání, vzorová odpověď a užitečné obraty.</p>
-<p class="meta">Beta, verze z 19. 11. 2026 (91244b0) · Otázky a vzory navrhla AI (Antigravity), redakčně opraveno; u každého obrázku je autor a licence</p>
-<p class="actions"><a class="open" href="obrazky.html">Otevřít</a> <a class="download" href="obrazky.html" download>Stáhnout pro offline</a></p></li>
 <li class="card"><h2>Vazby sloves: to, nebo -ing?</h2>
 <p>Leták ke slovesům s infinitivem, s -ing a s oběma vazbami, s příklady. Na dvě strany A4.</p>
 <p class="meta">Beta, verze z 19. 11. 2026 (91244b0) · Navrhla AI (Claude), zkontroloval ChatGPT, schválil učitel 8. 11. 2026</p>
@@ -88,11 +79,32 @@ stáhněte: soubor se otevře v prohlížeči i bez připojení.</p>
 <p class="meta">Beta, verze z 19. 11. 2026 (91244b0) · Navrhla AI (Claude), zkontroloval Gemini Argon proti Cambridge Grammar, Purdue OWL a ÚJČ</p>
 <p class="actions"><a class="open" href="carky.html">Otevřít</a> <a class="download" href="carky.html" download>Stáhnout pro offline</a></p></li>
 </ul>
+<section class="group">
+<h2 class="group">Příprava na maturitu</h2>
+<ul class="cards">
+<li class="card"><h3>Maturita: ústní témata z angličtiny</h3>
+<p>Témata ústní maturity se vzorovou odpovědí, slovní zásobou s výslovností, otázkami a frázemi.</p>
+<p class="meta">Beta, verze z 29. 11. 2026 (0b10d7b) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</p>
+<p class="actions"><a class="open" href="maturita-temata.html">Otevřít</a> <a class="download" href="maturita-temata.html" download>Stáhnout pro offline</a></p></li>
+<li class="card"><h3>Maturita: ústní témata pro SŠ obchodní, SŠ cestovního ruchu, Gymnázium Jírovcova, Gymnázium J. V. Jirsíka a Biskupské gymnázium (České Budějovice)</h3>
+<p>Témata podle seznamů pěti škol na rok 2026/2027: vzorová odpověď, slovní zásoba s výslovností, otázky a fráze; u SŠ obchodní a SŠ cestovního ruchu ve verzi B1 i B2, u gymnázií B2.</p>
+<p class="meta">Beta, verze z 30. 11. 2026 (9026b94) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</p>
+<p class="actions"><a class="open" href="maturita-skoly.html">Otevřít</a> <a class="download" href="maturita-skoly.html" download>Stáhnout pro offline</a></p></li>
+<li class="card"><h3>Popis a srovnání obrázků</h3>
+<p>Popis obrázku (B1) a srovnání dvojice obrázků (B2): zadání, vzorová odpověď a užitečné obraty.</p>
+<p class="meta">Beta, verze z 19. 11. 2026 (91244b0) · Otázky a vzory navrhla AI (Antigravity), redakčně opraveno; u každého obrázku je autor a licence</p>
+<p class="actions"><a class="open" href="obrazky.html">Otevřít</a> <a class="download" href="obrazky.html" download>Stáhnout pro offline</a></p></li>
+<li class="card"><h3>Didaktický test: jazykové prostředky (část 9 a 10)</h3>
+<p>Deset cvičných sad ve formě části 9 a 10 didaktického testu: text s mezerami, klíč a české vysvětlení ke každé úloze. Stránka je zamčená heslem, které učitelé dostávají osobně.</p>
+<p class="meta">Beta, verze z 30. 11. 2026 (a78bdbb) · Navrhla AI (ChatGPT), zkontroloval Claude, schválil učitel 29. 11. 2026</p>
+<p class="actions"><a class="open" href="didakticky-test-jazykove-prostredky.html">Otevřít</a> <a class="download" href="didakticky-test-jazykove-prostredky.html" download>Stáhnout pro offline</a></p></li>
+</ul>
+</section>
 <footer>
 <p>Materiály navrhla umělá inteligence; u každého je uvedeno, kdo ho připravil a zkontroloval. Jsou to beta
 verze: chyby se opravují v dalších verzích.</p>
 <p>Stránky nic neukládají a nic nenačítají z jiných adres.</p>
-<p>Beta, verze z 29. 11. 2026 (0b10d7b)</p>
+<p>Beta, verze z 30. 11. 2026 (f7695bf)</p>
 </footer>
 </main>
 </body>
