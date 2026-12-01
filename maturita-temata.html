@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0PzERnrXYlK6S2IlcLw6mgHW5MU9QhidXEjE5UPxPx0='; style-src 'sha256-C/MWDj7nqr8gpHBllPf+G/J1WM+jxs3/mjooiYUkPOY='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qdWBMx9zrZjIde6ltYOwd1GkjU/EhH0gT0VLce5azGQ='; style-src 'sha256-C/MWDj7nqr8gpHBllPf+G/J1WM+jxs3/mjooiYUkPOY='; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -97,6 +97,10 @@ let section = 0;       // 0–3, SECTIONS
 let pos = [0, 0, 0, 0];               // the step within each section
 let whole = [false, false, false, false];  // each section one item at a time, or all at once
 
+// The way back to the index of the materials (#1369): a link in the menu's header, and Escape in the menu. A copy
+// opened from a file has no index beside it, so it shows no link and Escape in its menu does nothing.
+const HOME = location.protocol === "file:" ? "" : "./";
+function homeLink() { return HOME ? `<a class="home" href="${HOME}">← Všechny materiály</a>` : ""; }
 function esc(text) {
   return String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
@@ -113,7 +117,7 @@ function listed() {
 }
 function menuView() {
   const ids = listed();
-  return `<header class="bar"><h1>Maturita z angličtiny – ústní témata (B2)</h1><span class="ai">${esc(DATA.menu_note)}</span></header>
+  return `<header class="bar"><h1>Maturita z angličtiny – ústní témata (B2)</h1><span class="ai">${esc(DATA.menu_note)}</span>${homeLink()}</header>
 <main>
 <div class="chips">${FILTERS.map(([f, label]) => `<button data-filter="${f}" aria-pressed="${filter === f}">${label}</button>`).join("")}<span class="count">${ids.length} témat</span></div>
 <div class="grid">${ids.map(i => `<button class="tile" data-topic="${i}"><span class="nums">${nums(TOPICS[i])}</span>${esc(TOPICS[i].title)}</button>`).join("")}</div>
@@ -257,7 +261,9 @@ document.addEventListener("keydown", e => {
   else if (view === "menu") {
     if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown") moveFocus(1);
     else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") moveFocus(-1);
+    else if (k === "Enter" && document.activeElement?.classList.contains("home")) return;  // the link opens
     else if (k === "Enter" && !document.activeElement?.classList.contains("tile")) moveFocus(1);
+    else if (k === "Escape" && HOME && !e.repeat) location.href = HOME;  // a held Escape stops at the menu
     else return;  // Enter or space on a chosen topic opens it as a click does
   } else {
     if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") next();
@@ -273,6 +279,6 @@ document.addEventListener("keydown", e => {
 applySize();
 render();
 </script>
-<p class="inkrema-verze"><small>Beta, verze z 29. 11. 2026 (0b10d7b) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</small></p>
+<p class="inkrema-verze"><small>Beta, verze z 1. 12. 2026 (87cd301) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</small></p>
 </body>
 </html>

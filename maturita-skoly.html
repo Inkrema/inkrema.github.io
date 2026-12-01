@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PfFQmzSIh0wveBUqP3D4ZagBeSInbSFIROYSAZLz3H4='; style-src 'sha256-TP6T4Hi9P7Q4ssEfrSkP1cvwA2HkgMaseM11Kxfre1M='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SNroZH/dj2oEjDvvgwFKRnbmnDARjkn7+BZXApLlRFQ='; style-src 'sha256-TP6T4Hi9P7Q4ssEfrSkP1cvwA2HkgMaseM11Kxfre1M='; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -106,6 +106,10 @@ const B1_GROUPS = DATA.levels && DATA.filters
   ? FILTERS.map(([f]) => f).filter(f => f !== "all" && TOPICS.every(t => !t.groups.includes(f) || t.b1)) : [];
 const PREFIX = { sso: "SSO ", cr: "CR ", gj: "GJ ", gjvj: "GJVJ ", bigy: "BIGY " };
 
+// The way back to the index of the materials (#1369): a link in the menu's header, and Escape in the menu. A copy
+// opened from a file has no index beside it, so it shows no link and Escape in its menu does nothing.
+const HOME = location.protocol === "file:" ? "" : "./";
+function homeLink() { return HOME ? `<a class="home" href="${HOME}">← Všechny materiály</a>` : ""; }
 function esc(text) {
   return String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
@@ -147,7 +151,7 @@ function listed() {
 }
 function menuView() {
   const ids = listed();
-  return `<header class="bar"><h1>${esc((level === "b1" && DATA.heading_b1) || DATA.heading || "Maturita z angličtiny – ústní témata (B2)")}</h1><span class="ai">${esc(DATA.menu_note)}</span></header>
+  return `<header class="bar"><h1>${esc((level === "b1" && DATA.heading_b1) || DATA.heading || "Maturita z angličtiny – ústní témata (B2)")}</h1><span class="ai">${esc(DATA.menu_note)}</span>${homeLink()}</header>
 <main>
 <div class="chips">${DATA.levels ? `<span class="lvl">Úroveň</span>${levelButtons()}<span class="sp"></span>` : ""}${shownFilters().map(([f, label]) => `<button data-filter="${f}" aria-pressed="${filter === f}">${label}</button>`).join("")}<span class="count">${ids.length} témat</span></div>
 <div class="grid">${ids.map(i => `<button class="tile" data-topic="${i}"><span class="nums">${nums(TOPICS[i])}</span>${esc(TOPICS[i].title)}</button>`).join("")}</div>
@@ -296,7 +300,9 @@ document.addEventListener("keydown", e => {
   else if (view === "menu") {
     if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown") moveFocus(1);
     else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") moveFocus(-1);
+    else if (k === "Enter" && document.activeElement?.classList.contains("home")) return;  // the link opens
     else if (k === "Enter" && !document.activeElement?.classList.contains("tile")) moveFocus(1);
+    else if (k === "Escape" && HOME && !e.repeat) location.href = HOME;  // a held Escape stops at the menu
     else return;  // Enter or space on a chosen topic opens it as a click does
   } else {
     if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") next();
@@ -312,6 +318,6 @@ document.addEventListener("keydown", e => {
 applySize();
 render();
 </script>
-<p class="inkrema-verze"><small>Beta, verze z 30. 11. 2026 (9026b94) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</small></p>
+<p class="inkrema-verze"><small>Beta, verze z 1. 12. 2026 (87cd301) · Navrhla AI; u každého tématu je uvedeno, zda ho už schválil učitel</small></p>
 </body>
 </html>
