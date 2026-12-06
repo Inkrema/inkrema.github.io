@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uj1Pfn5fQEwN0pphgC6NjEk8BX6SRaHK+92cVPlLfY0='; style-src 'sha256-Wm2biMijvw1RljfxbjbJZ3S82JhW7brN3qYBntIcW80='; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mR/WBwpWiEr1UV3WSp0hPP9dKUkONCtdHWxrkEoMw6g='; style-src 'sha256-Wm2biMijvw1RljfxbjbJZ3S82JhW7brN3qYBntIcW80='; font-src data:; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -139,9 +139,11 @@ ul.open-list a { font-weight: 600; }
 <div class="inner">
 <h1 id="nadpis">Materiály pro výuku angličtiny</h1>
 <div class="search">
+<div id="pole" hidden>
 <label>Co chcete procvičit?
 <input type="search" id="hledat"></label>
 <p class="hint">Pište český nebo anglický název, diakritika nevadí.</p>
+</div>
 <ul class="found" id="nalezeno" hidden>
 <li data-slova="nepravidelna slovesa" hidden><a href="beta.html#nepravidelna-slovesa">Nepravidelná slovesa</a></li>
 <li data-slova="predpritomny cas vs minuly cas prosty tenses present perfect vs past simple" hidden><a href="beta.html#predpritomny-cas-vs-minuly-cas-prosty">Předpřítomný čas vs. minulý čas prostý <span class="level">· B1</span></a></li>
@@ -333,7 +335,7 @@ ul.open-list a { font-weight: 600; }
 <ul class="cards">
 <li class="card"><h3>Inkrema: cvičení na projektor (beta)</h3>
 <p>Cvičení z banky Inkremy pro celou třídu na projektoru: gramatika, chyby z češtiny, slovní zásoba a tabule. Stránka je zamčená heslem pro učitele. Napsat si o ně můžete odkazem „Jste učitel? Napište si o heslo“ dole na stránce.</p>
-<p class="meta">Beta, verze z 6. 12. 2026 (b03fdf3) · Úlohy navrhla AI, schválil učitel</p>
+<p class="meta">Beta, verze z 6. 12. 2026 (a4a4586) · Úlohy navrhla AI, schválil učitel</p>
 <p class="actions"><a class="open" href="beta.html">Otevřít</a> <a class="download" href="beta.html" download>Stáhnout pro offline</a></p></li>
 <li class="card"><h3>Vazby sloves: to, nebo -ing?</h3>
 <p>Leták ke slovesům s infinitivem, s -ing a s oběma vazbami, s příklady. Na dvě strany A4.</p>
@@ -388,17 +390,19 @@ ul.open-list a { font-weight: 600; }
 <p>Materiály navrhla umělá inteligence; u každého je uvedeno, kdo ho připravil a zkontroloval. Jsou to beta
 verze: chyby se opravují v dalších verzích.</p>
 <p>Stránky nic neukládají a nic nenačítají z jiných adres.</p>
-<p>Beta, verze z 6. 12. 2026 (b03fdf3)</p>
+<p>Beta, verze z 6. 12. 2026 (a4a4586)</p>
 </div>
 </footer>
 <script>
 // The index's search (ADR-0020 28.8.5, #1499): the beta's search of 28.4 over the list that publish.py wrote into
 // this page. Every word typed must start a word of an activity (data-slova: its Czech name, a skill's English name
 // and search words, folded as build.py folds them); case and diacritics do not matter. It reads nothing from
-// outside and keeps nothing: what is typed lives in the field.
+// outside and keeps nothing: what is typed lives in the field. The field and its hint are hidden in the markup, so a
+// page without this script invites no typing (#1517); the index has no key of its own outside the field (WCAG 2.1.4).
 (() => {
   const field = document.getElementById("hledat");
   if (!field) return;
+  document.getElementById("pole").hidden = false;
   const found = document.getElementById("nalezeno");
   const none = document.getElementById("nic");
   const topics = document.getElementById("temata");
@@ -442,12 +446,6 @@ verze: chyby se opravují v dalších verzích.</p>
     e.preventDefault();
     if (e.key === "Escape" || k + step < 0) field.focus();
     else links[Math.min(links.length - 1, k + step)].focus();
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && document.activeElement !== field) {
-      e.preventDefault();
-      field.focus();
-    }
   });
   show();
 })();
