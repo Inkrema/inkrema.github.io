@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DguqYuKsaXpMCOS2GZSFHpX3rlXD1FXL/bl5j+UiND0='; style-src 'sha256-MxGg7It0vXUI4h6MznNufg7cfdZLBVdd/veGJ1RoMCc='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8OaxB7W4xaoY7r467XXY9qsL2KNtt3tQLRUefiMbvd8='; style-src 'sha256-B4yC9e9vPWGY4BVUbiRybpd8RUaUrjjCemtQQ91G3PM='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,7 +57,9 @@ button[aria-disabled="true"] { border-color: var(--line); cursor: default; }
 [data-view="projector"] .activity { margin-top: 0; font-size: max(1rem, 3vh); }
 [data-view="projector"] .question { font-size: max(1.65rem, 5vh); }
 [data-view="projector"] .follow ul { font-size: max(1.15rem, 3.5vh); }
-@media (max-width: 35rem) { .controls label { flex: 1 1 100%; } }
+@media (max-width: 35rem) {
+  .controls label { flex: 1 1 100%; grid-template-columns: minmax(0, 1fr); }
+}
 #classroom-photos { margin-top: 1.5rem; }
 #classroom-photos summary { cursor: pointer; color: var(--accent); font-weight: 750; }
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -77,6 +79,7 @@ button[aria-disabled="true"] { border-color: var(--line); cursor: default; }
 <div class="controls" id="filters" hidden>
 <label id="level-label"><span id="level-name">Úroveň</span></label>
 <label id="topic-label"><span id="topic-name">Téma</span></label>
+<button type="button" id="clear-topic" hidden>Zvolit všechna témata</button>
 </div>
 <p class="help" id="unavailable">K losování potřebujete v prohlížeči povolený JavaScript.</p>
 </header>
@@ -117,6 +120,7 @@ button[aria-disabled="true"] { border-color: var(--line); cursor: default; }
   const card = byId("card"), question = byId("question"), status = byId("status");
   const level = makeSelect("level", "Všechny úrovně", ["A2", "B1", "B2", "C1"].map(l => [l, l]));
   const topic = makeSelect("topic", "Všechna témata", topics);
+  const clearTopic = byId("clear-topic");
   const seen = new Set();
   let current = null, last = null;
 
@@ -138,14 +142,24 @@ button[aria-disabled="true"] { border-color: var(--line); cursor: default; }
     return (!level.value || item.level === level.value) && (!topic.value || item.topic === topic.value);
   }
   function update() {
+    const availableTopics = new Set(items.filter(item => !level.value || item.level === level.value)
+      .map(item => item.topic));
+    for (const option of topic.options) {
+      if (!option.value) continue;
+      const available = availableTopics.has(option.value);
+      // Keep an existing selection explicit when the teacher changes the level.
+      option.disabled = !available && option.value !== topic.value;
+      option.textContent = names.get(option.value) + (available ? "" : " (bez otázek)");
+    }
     const count = items.filter(matches).length;
     draw.setAttribute("aria-disabled", String(!count));
+    clearTopic.hidden = Boolean(count) || !topic.value;
     if (current && !matches(current)) {
       card.hidden = project.hidden = true;
       current = null;
     }
     status.textContent = count ? "Otázky ve výběru: " + count + "."
-      : "V této úrovni a tématu nejsou žádné otázky. Změňte výběr.";
+      : "V tomto tématu nejsou otázky pro vybranou úroveň. Vyberte jiné téma nebo všechna témata.";
   }
   function next() {
     const pool = items.filter(matches);
@@ -184,6 +198,11 @@ button[aria-disabled="true"] { border-color: var(--line); cursor: default; }
   }
   level.addEventListener("change", update);
   topic.addEventListener("change", update);
+  clearTopic.addEventListener("click", () => {
+    topic.value = "";
+    topic.focus();
+    update();
+  });
   draw.addEventListener("click", next);
   project.addEventListener("click", () => setProjector(true));
   exit.addEventListener("click", () => setProjector(false));
@@ -198,6 +217,6 @@ button[aria-disabled="true"] { border-color: var(--line); cursor: default; }
   byId("filters").hidden = byId("activity").hidden = false;
 })();
 </script>
-<p class="inkrema-verze"><small>Beta, verze z 9. 12. 2026 (c227666) · Otázky navrhla AI (ChatGPT), redakčně zkontroloval Claude</small></p>
+<p class="inkrema-verze"><small>Beta, verze z 10. 12. 2026 (55ee678) · Otázky navrhla AI (ChatGPT), redakčně zkontroloval Claude</small></p>
 </body>
 </html>
