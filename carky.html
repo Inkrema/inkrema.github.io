@@ -4,92 +4,604 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Čárky v angličtině</title>
+<title>Čárky v angličtině | Inkrema</title>
 <style>
-  :root { --ink:#1d2b2a; --muted:#5b6b69; --line:#c9d3d1; --soft:#eef3f2; --ok:#2f6b3a; --bad:#9b2c2c; --blue:#2c5d93; --warn:#7a5a00; }
-  body { font: 15px/1.45 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#fff; margin:0; padding:24px 16px; }
-  main { max-width: 1000px; margin: 0 auto; }
-  h1 { font-size: 26px; margin: 0 0 4px; }
-  h2 { font-size: 18px; margin: 26px 0 8px; color: var(--blue); }
-  p { margin: 4px 0; }
-  .muted { color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; margin: 6px 0; }
-  th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
-  th { background: var(--soft); }
-  td:first-child { width: 28px; font-weight: 600; color: var(--muted); }
-  .ok { color: var(--ok); } .bad { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 1px; }
-  .cz { color: var(--muted); font-size: 13.5px; }
-  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 7px; border-radius:10px; margin-left:4px; }
-  .err { background:#f7e3e3; color:var(--bad); } .opt { background:#fbf1d6; color:var(--warn); }
-  .box { border:1px solid var(--line); background:var(--soft); border-radius:6px; padding:10px 14px; margin:10px 0; }
-  em { font-style: normal; font-family: Georgia, "Times New Roman", serif; }
-  @media print { body { padding:0; font-size:11.5px; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
+  :root {
+    --paper: #fff;
+    --ink: #1c2a31;
+    --muted: #3b4a51;
+    --line: #c6d1ce;
+    --soft: #f5f7f6;
+    --ok: #245831;
+    --bad: #8a2525;
+    --blue: #1f4a78;
+  }
+  body {
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    color: var(--ink);
+    background: var(--paper);
+    font: clamp(1.125rem, 1.6vw, 1.5rem)/1.5 "Segoe UI", Calibri, Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  main { max-width: 62rem; margin: 0 auto; }
+  h1, h2, h3 { line-height: 1.2; }
+  h1 { margin: 0 0 .4em; font-size: 2.2em; }
+  h2 { margin: 1.8em 0 .55em; color: var(--blue); font-size: 1.45em; }
+  h3 { margin: 0 0 .4em; font-size: 1.15em; }
+  p { margin: .4em 0; }
+  a { color: var(--blue); text-underline-offset: .15em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  [id] { scroll-margin-top: 1em; }
+  .muted, .cz, .sources { color: var(--muted); }
+  .cz, .sources { font-size: .85em; }
+  .sources a { display: inline-block; padding-block: .1em; margin-right: .55em; }
+  .box { border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: .6em .8em; margin: .65em 0; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .1em .9em; margin: 0; padding: 0; list-style: none; }
+  nav a { display: inline-block; padding-block: .2em; }
+  article { padding: .85em 0; border-top: 1px solid var(--line); }
+  article:target h3 { color: var(--blue); }
+  .examples { border-left: 3px solid var(--line); padding-left: .65em; margin: .65em 0; }
+  .examples p { margin: .22em 0; }
+  .examples em, .practice em { font-style: normal; font-size: 1.07em; }
+  .tag { display: inline-block; min-width: 5.2em; margin-right: .45em; font-size: .87em; font-weight: 700; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .practice, .checklist { padding-left: 1.5em; }
+  .practice > li { margin: .7em 0; }
+  summary { color: var(--blue); cursor: pointer; font-weight: 700; padding: .35em 0; }
+  details > div { border-left: 3px solid var(--line); padding-left: .65em; }
+  @media (max-width: 32rem) {
+    .examples .tag { display: block; }
+  }
+  @media screen and (min-width: 64rem) {
+    body { font-size: max(1.25rem, 3vh); }
+    main { max-width: 39em; }
+  }
+  @page { size: A4; margin: 13mm 15mm; }
+  @media print {
+    body { padding: 0; color: #000; font-size: 11pt; line-height: 1.35; }
+    main { max-width: none; }
+    nav, .screen-only { display: none; }
+    h1 { font-size: 18pt; }
+    h2 { margin-top: 1em; font-size: 14pt; break-after: avoid; }
+    h3 { break-after: avoid; }
+    article, .box, .practice > li { break-inside: avoid; }
+    article { padding: .45em 0; }
+    .box { background: #fff; }
+    a, h2, .ok, .bad, .muted, .cz, .sources, summary { color: #000; }
+    details::details-content { content-visibility: visible; }
+    summary { display: block; padding: 0; }
+  }
 </style>
 <meta name="robots" content="noindex">
 </head>
 <body>
 <main>
-<h1>Čárky v angličtině: tahák pro češtináře</h1>
-<p class="muted">Pro učitele (anotace esejí) i pokročilé studenty. Ověřeno nezávislou kontrolou (Gemini Argon, 2. 11. 2026) proti Cambridge Grammar, Purdue OWL a příručce ÚJČ. Největší potíž je, že <b>česká čárka se řídí stavbou souvětí, anglická smyslem a čitelností</b>. Před <i>že, který, kde, aby</i> píše čeština čárku vždy, angličtina skoro nikdy. Štítek <span class="tag err">chyba</span> znamená porušení pravidla, <span class="tag opt">volba</span> označuje věc stylu (při anotaci ji nepočítejte jako chybu).</p>
+<header>
+  <h1>Čárky v angličtině</h1>
+  <p>Procvičte si místa, kde české čárky snadno přenesete do anglické věty. Začněte pěti častými chybami a pak si vyzkoušejte cvičení. Výklad pro žáky B1–C1 i učitele se zaměřuje na školní eseje a běžné psaní.</p>
+  <p class="muted">BrE označuje britskou angličtinu, AmE americkou angličtinu.</p>
+</header>
+<nav class="box" aria-label="Obsah stránky">
+  <ul>
+    <li><a href="#caste-chyby">Časté chyby</a></li>
+    <li><a href="#spojovani">Spojování vět</a></li>
+    <li><a href="#doplneni">Doplňující informace</a></li>
+    <li><a href="#spojovaci-vyrazy">Spojovací výrazy</a></li>
+    <li><a href="#vycty-a-rec">Výčty a přímá řeč</a></li>
+    <li><a href="#zapis">Čísla, data a dopisy</a></li>
+    <li><a href="#kontrola">Rychlá kontrola</a></li>
+    <li><a href="#cviceni">Cvičení</a></li>
+  </ul>
+</nav>
 
-<div class="box"><b>Pět nejčastějších chyb Čechů:</b>
-<ol style="margin:4px 0 0 18px; padding:0">
-<li>čárka před <em>that</em> („že“): <span class="bad"><em>I think, that he is right.</em></span>, správně <span class="ok"><em>I think that he is right.</em></span>;</li>
-<li>čárka před určující vztažnou větou: <span class="bad"><em>The book, that I read was good.</em></span>, správně <span class="ok"><em>The book that I read was good.</em></span>;</li>
-<li>čárka před nepřímou otázkou: <span class="bad"><em>I don't know, where he lives.</em></span>, správně <span class="ok"><em>I don't know where he lives.</em></span>;</li>
-<li>dvě hlavní věty spojené jen čárkou (<i>comma splice</i>): <span class="bad"><em>It was late, we went home.</em></span>;</li>
-<li>čárka mezi podmětem a slovesem u dlouhého podmětu: <span class="bad"><em>What he said yesterday, surprised me.</em></span></li>
-</ol></div>
+<section id="caste-chyby">
+  <h2>Časté chyby českých pisatelů</h2>
 
-<h2>A. Kde čárka NENÍ (na rozdíl od češtiny)</h2>
-<table>
-<tr><th>#</th><th>Pravidlo</th><th>Příklad</th><th></th></tr>
-<tr><td>1</td><td><b>Před <em>that</em> po slovesech myšlení a řeči</b> (že)</td><td><span class="ok"><em>She said that she was tired.</em></span><br><span class="cz">Řekla, že je unavená.</span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>2</td><td><b>Před určující vztažnou větou</b> (<em>that / who / which</em> vybírá, o kom nebo o čem je řeč)</td><td><span class="ok"><em>Students who cheat will fail.</em></span> (jen ti, kdo podvádějí)<br><span class="cz">Studenti, kteří podvádějí, neuspějí.</span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>3</td><td><b>Před nepřímou otázkou</b> (<em>where, what, if, whether, why</em>)</td><td><span class="ok"><em>Nobody knows why she left.</em></span><br><span class="cz">Nikdo neví, proč odešla.</span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>4</td><td><b>Před infinitivem s <em>to</em></b> (aby)</td><td><span class="ok"><em>I came to help you.</em></span><br><span class="cz">Přišel jsem, abych ti pomohl.</span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>5</td><td><b>Mezi podmětem a slovesem</b>, i když je podmět dlouhý</td><td><span class="ok"><em>The number of students who failed the test was surprising.</em></span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>6</td><td><b>Před <em>than</em> a <em>as</em> ve srovnání</b> (než, jako)</td><td><span class="ok"><em>He is older than I expected.</em></span> / <span class="ok"><em>She did it as she had promised.</em></span><br><span class="cz">Je starší, než jsem čekal. Udělala to, jak slíbila.</span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>7</td><td><b>Vedlejší věta ZA hlavní</b> (<em>because, when, if, until, before, after, unless</em>)</td><td><span class="ok"><em>We stayed inside because it was raining.</em></span><br><span class="cz">Zůstali jsme uvnitř, protože pršelo.</span></td><td><span class="tag err">chyba</span>; u <em>although, though, whereas</em> <span class="tag opt">volba</span></td></tr>
-<tr><td>8</td><td><b>Před druhým přísudkem bez nového podmětu</b> (<em>and, but</em> + sloveso)</td><td><span class="ok"><em>He called her but didn't leave a message.</em></span><br><span class="bad"><em>He called her, but didn't leave a message.</em></span></td><td><span class="tag err">chyba</span></td></tr>
-</table>
+  <article id="that">
+    <h3>Před <i lang="en">that</i> ve významu „že“</h3>
+    <p><strong>Vedlejší věta</strong> závisí na jiné části věty a něco k ní dodává, například „že je unavená“ říká, co někdo řekl.</p>
+    <p>Po slovesech jako <i lang="en">say</i> nebo <i lang="en">think</i> před <i lang="en">that</i> čárku nepište, protože následující část přímo říká, co kdo řekl nebo si myslel, zatímco v češtině se před takovým „že“ píše čárka.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">She said that she was tired.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">She said, that she was tired.</em></p>
+    </div>
+    <p class="cz">Česky „Řekla, že je unavená.“</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/uk/grammar/british-grammar/reported-speech-indirect-speech">Cambridge · nepřímá řeč</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · čárky, bod 4</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
 
-<h2>B. Kde čárka JE</h2>
-<table>
-<tr><th>#</th><th>Pravidlo</th><th>Příklad</th><th></th></tr>
-<tr><td>9</td><td><b>Vedlejší věta PŘED hlavní</b></td><td><span class="ok"><em>If it rains, we'll stay at home.</em></span> / <span class="ok"><em>When I arrived, everyone had left.</em></span></td><td><span class="tag opt">volba</span> u velmi krátké věty</td></tr>
-<tr><td>10</td><td><b>Vsuvková (neurčující) vztažná věta</b>: doplňující informace, <em>which / who / where</em>, nikdy <em>that</em></td><td><span class="ok"><em>My sister, who lives in Brno, is a doctor.</em></span> (mám jen jednu sestru)<br><span class="ok"><em>Prague, which is the capital, is crowded.</em></span></td><td><span class="tag err">chyba</span> když chybí</td></tr>
-<tr><td>11</td><td><b><em>which</em> odkazující na celou větu</b></td><td><span class="ok"><em>He passed the exam, which surprised everyone.</em></span></td><td><span class="tag err">chyba</span> když chybí</td></tr>
-<tr><td>12</td><td><b>Dvě hlavní věty spojené <em>and, but, or, so, yet</em></b></td><td><span class="ok"><em>It was late, so we went home.</em></span> / <span class="ok"><em>I called him but he didn't answer.</em></span> i s čárkou</td><td><span class="tag opt">volba</span>: AmE čárku obvykle píše, BrE ji před <em>and, but, or</em> často vynechává</td></tr>
-<tr><td>13</td><td><b>Úvodní výrazy na začátku věty</b>: <em>However, Therefore, In addition, Moreover, On the other hand</em>; i úvodní <em>to</em>-infinitiv</td><td><span class="ok"><em>However, the results were disappointing.</em></span><br><span class="ok"><em>To be honest, I didn't like it.</em></span> / <span class="ok"><em>To get a seat, come early.</em></span></td><td><span class="tag opt">volba</span> po krátkém příslovci (<em>Today we…</em>)</td></tr>
-<tr><td>14</td><td><b>Spojovací výrazy uprostřed věty</b> mezi čárkami (<em>however, for example, in fact, therefore</em>). Spojují-li dvě věty, pak středník.</td><td><span class="ok"><em>The plan, however, failed.</em></span> / <span class="ok"><em>Some cities, for example Brno, grew fast.</em></span><br><span class="ok"><em>It was cheap; however, it broke.</em></span> <span class="bad"><em>It was cheap, however, it broke.</em></span></td><td><span class="tag err">chyba</span> (comma splice)</td></tr>
-<tr><td>15</td><td><b><em>However</em> + přídavné jméno / věta</b> („jakkoli“): čárka až za celou vedlejší větou</td><td><span class="ok"><em>However hard he tried, he failed.</em></span><br><span class="bad"><em>However, hard he tried, he failed.</em></span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>16</td><td><b>Přechodníkové (participiální) vazby</b></td><td><span class="ok"><em>Having finished the test, she left.</em></span> / <span class="ok"><em>Walking home, I met Tom.</em></span></td><td><span class="tag err">chyba</span> když chybí na začátku</td></tr>
-<tr><td>17</td><td><b>Výčet</b> tří a více položek</td><td><span class="ok"><em>bread, milk, and eggs</em></span> (oxfordská čárka) i <span class="ok"><em>bread, milk and eggs</em></span></td><td><span class="tag opt">volba</span>, ale buďte jednotní</td></tr>
-<tr><td>18</td><td><b>Souřadná přídavná jména</b> (dají se prohodit a spojit <em>and</em>); nikdy mezi posledním přídavným jménem a podstatným jménem</td><td><span class="ok"><em>a difficult, stubborn child</em></span> × <span class="ok"><em>a white wooden house</em></span> (bez čárky)<br><span class="bad"><em>a difficult, stubborn, child</em></span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>19</td><td><b>Přístavek, který neurčuje</b></td><td><span class="ok"><em>Mr Brown, our new teacher, is from Leeds.</em></span><br>určující bez čárek: <span class="ok"><em>the writer Karel Čapek</em></span></td><td><span class="tag err">chyba</span> když chybí</td></tr>
-<tr><td>20</td><td><b>Oslovení, tázací dovětek, <em>yes/no</em></b></td><td><span class="ok"><em>Thank you, Petr.</em></span> / <span class="ok"><em>It's late, isn't it?</em></span> / <span class="ok"><em>Yes, I do.</em></span></td><td><span class="tag err">chyba</span> když chybí</td></tr>
-<tr><td>21</td><td><b>Přímá řeč</b>: uvozovací věta se odděluje čárkou, při větě za přímou řečí uvnitř uvozovek (BrE i AmE)</td><td><span class="ok"><em>She said, "I'm tired."</em></span> / <span class="ok"><em>"I'm tired," she said.</em></span></td><td><span class="tag err">chyba</span> když chybí; jednoduché × dvojité uvozovky <span class="tag opt">volba</span></td></tr>
-</table>
+  <article id="urcujici">
+    <h3>Která kniha? Určující vztažná věta</h3>
+    <p><strong>Určující vztažná věta</strong> vybírá, o kom nebo o čem mluvíte, například <i lang="en">that I borrowed</i> určuje, kterou knihu máte na mysli.</p>
+    <p>Takovou část s <i lang="en">that</i>, <i lang="en">who</i> nebo <i lang="en">which</i> pište bez čárek, protože patří k označení osoby nebo věci, zatímco česká vedlejší věta s „který“ se odděluje čárkami.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The book that I borrowed was funny.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The book, that I borrowed, was funny.</em></p>
+    </div>
+    <p class="cz">Česky „Kniha, kterou jsem si půjčil, byla vtipná.“</p>
+    <p>U věcí je určující <i lang="en">which</i> běžné v BrE, zatímco americká příručka <i lang="en">Chicago Manual of Style</i> tu dává přednost <i lang="en">that</i>.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/relative-clauses-defining-and-">Cambridge · vztažné věty</a> <a href="https://www.chicagomanualofstyle.org/qanda/data/faq/topics/Whichvs.That/faq0001.html">Chicago · <i lang="en">which</i> a <i lang="en">that</i></a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
 
-<h2>C. Čísla, data a dopisy</h2>
-<table>
-<tr><th>#</th><th>Pravidlo</th><th>Příklad</th><th></th></tr>
-<tr><td>22</td><td><b>Tisíce</b> se oddělují čárkou, <b>desetinná</b> místa tečkou</td><td><span class="ok"><em>1,200 students; 3.5%</em></span><br><span class="cz">česky 1 200 studentů; 3,5 %</span></td><td><span class="tag err">chyba</span></td></tr>
-<tr><td>23</td><td><b>Data</b></td><td>BrE <span class="ok"><em>12 November 2026</em></span> (bez čárky), AmE <span class="ok"><em>November 12, 2026</em></span>; pokračuje-li věta, v AmE čárka i za rokem: <span class="ok"><em>On July 22, 1959, he…</em></span></td><td><span class="tag opt">volba</span> podle varianty</td></tr>
-<tr><td>24</td><td><b>Místa: město, země</b>; pokračuje-li věta, čárka i za zemí</td><td><span class="ok"><em>Birmingham, England, is…</em></span></td><td><span class="tag err">chyba</span> když chybí</td></tr>
-<tr><td>25</td><td><b>Oslovení a závěr dopisu</b></td><td>BrE <span class="ok"><em>Dear Mr Smith,</em></span> / <span class="ok"><em>Yours sincerely,</em></span> (často i bez čárky); AmE formálně <span class="ok"><em>Dear Mr. Smith:</em></span> / <span class="ok"><em>Sincerely,</em></span></td><td><span class="tag opt">volba</span> podle varianty</td></tr>
-</table>
+  <article id="neprima-otazka">
+    <h3>„Nevím, kde…“ Nepřímá otázka</h3>
+    <p><strong>Nepřímá otázka</strong> je otázka uvnitř jiné věty, například z <i lang="en">Where does she live?</i> vznikne <i lang="en">I don’t know where she lives.</i></p>
+    <p>Před <i lang="en">where, what, why, if</i> nebo <i lang="en">whether</i> v nepřímé otázce čárku nepište, protože otázka doplňuje sloveso jako <i lang="en">know</i> nebo <i lang="en">ask</i>, zatímco v češtině tuto vedlejší větu oddělujeme.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Nobody knows why the shop closed.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Nobody knows, why the shop closed.</em></p>
+    </div>
+    <p class="cz">Česky „Nikdo neví, proč obchod zavřel.“</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/uk/grammar/british-grammar/indirect-speech-reporting-questions">Cambridge · nepřímé otázky</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
 
-<h2>Rychlý test pro anotaci</h2>
-<ul>
-  <li><b>Dají se obě části spojené čárkou říct samostatně jako věty?</b> Pokud ano, jde o comma splice a je to chyba. Opraví ji tečka, středník nebo spojka (<em>and, but, so</em>).</li>
-  <li><b>Jde vztažnou větu vynechat, aniž by se změnilo, o kom se mluví?</b> Pokud ano, patří do čárek (pravidlo 10). Pokud ne, čárky v ní nejsou (pravidlo 2).</li>
-  <li><b>Stojí čárka před <em>that</em>, před slovem nepřímé otázky (<em>where, what, if, why</em>), před <em>to</em>, <em>than</em> nebo <em>as</em>?</b> Téměř jistě jde o přenos z češtiny a je to chyba. <b>Pozor na výjimku:</b> před vsuvkovou vztažnou větou (<em>…, who / which / where …</em>) čárka naopak být musí (pravidla 10 a 11).</li>
-  <li><b>Věc stylu, ne chyba:</b> oxfordská čárka, čárka po krátkém úvodním příslovci, čárka před <em>and / but / or</em> mezi dvěma hlavními větami a jednoduché či dvojité uvozovky.</li>
-</ul>
-<p class="muted">Zdroje: Cambridge Grammar (dictionary.cambridge.org/grammar), Purdue OWL (owl.purdue.edu, Commas), Internetová jazyková příručka ÚJČ (prirucka.ujc.cas.cz). Kde se varianty liší, je to označené jako volba.</p>
+  <article id="comma-splice">
+    <h3>Dvě samostatné věty a jen čárka</h3>
+    <p><strong lang="en">Comma splice</strong> je chyba, při níž spojíte jen čárkou dvě hlavní věty, tedy části, které mohou stát samy, jako <i lang="en">The bus was late.</i> a <i lang="en">We walked.</i></p>
+    <p>V anglické eseji potřebují takto spojené věty tečku, vhodnou spojku nebo <strong>středník</strong> (<b>;</b>), který oddělí dvě samostatné, významově blízké věty, zatímco v češtině je můžete spojit i samotnou čárkou.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The bus was late, so we walked.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The bus was late, we walked.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The bus was late. We walked.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The bus was late; we walked.</em></p>
+    </div>
+    <p class="cz">Česky je možné „Autobus měl zpoždění, šli jsme pěšky.“</p>
+    <p class="sources"><a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/commas_vs_semicolons.html">Purdue OWL · čárka a středník</a> <a href="https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/proofreading_for_errors.html">Purdue OWL · <i lang="en">comma splice</i></a> <a href="https://prirucka.ujc.cas.cz/?id=173">ÚJČ · středník</a></p>
+  </article>
+
+  <article id="podmet">
+    <h3>Dlouhý podmět a jeho sloveso</h3>
+    <p>Mezi podmětem (o kom nebo o čem se mluví) a jeho slovesem čárku jen kvůli délce nepište, protože v angličtině i češtině patří k sobě.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The number of students who failed the test was surprising.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The number of students who failed the test, was surprising.</em></p>
+    </div>
+    <p>Čárka v českém překladu „Počet žáků, kteří u testu neuspěli, byl překvapivý.“ uzavírá vloženou větu <i>kteří u testu neuspěli</i>.</p>
+    <p class="sources"><a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · podmět a sloveso, bod 12</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · vložené vedlejší věty</a></p>
+  </article>
+</section>
+
+<section id="spojovani">
+  <h2>Jak na sebe části věty navazují</h2>
+
+  <article id="ucel">
+    <h3>Na co? Proč? Účel s <i lang="en">to</i></h3>
+    <p>Za hlavní větou před <strong>infinitivem s <i lang="en">to</i></strong> (<i lang="en">to</i> a základní tvar slovesa, třeba <i lang="en">to help</i>) čárku nepište, když přímo vyjadřuje účel, který v češtině často vyjádříte vedlejší větou s „aby“ a čárkou.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">I came to help you.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">I came, to help you.</em></p>
+    </div>
+    <p class="cz">Česky „Přišel jsem, abych vám pomohl.“</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/in-order-to">Cambridge · vyjádření účelu</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+
+  <article id="srovnani">
+    <h3>Srovnání s <i lang="en">than</i> a způsob s <i lang="en">as</i></h3>
+    <p>Před <i lang="en">than</i> a <i lang="en">as</i> čárku nepište, když druhá část přímo dokončuje srovnání nebo říká, jak se něco stalo, zatímco v češtině u běžné vedlejší věty s „než“ nebo „jak“ čárku píšeme.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The film was longer than I expected.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The film was longer, than I expected.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The test was as hard as we had expected.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The test was as hard, as we had expected.</em></p>
+    </div>
+    <p class="cz">Česky „Film byl delší, než jsem čekal.“ Ve spojení „delší než včera“ po „než“ věta nenásleduje, proto je spojení bez čárky i v češtině.</p>
+    <p><strong>Obojí je správně.</strong> V <i lang="en">She did it as she had promised.</i> může část s <i lang="en">as</i> říkat, jak to udělala. V <i lang="en">She did it, as she had promised.</i> čárka naznačuje dovětek o tom, že tím splnila slib.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/comparison-clauses-bigger-than-we-had-imagined">Cambridge · srovnání</a> <a href="https://dictionary.cambridge.org/grammar/british-grammar/as-">Cambridge · <i lang="en">as</i></a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · doplňující informace, body 3–4</a> <a href="https://prirucka.ujc.cas.cz/?id=154">ÚJČ · jako a než</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+
+  <article id="vedlejsi-za">
+    <h3>Nejdřív hlavní věta, potom důvod, čas nebo podmínka</h3>
+    <p>Stojí-li vedlejší věta s <i lang="en">because, when, if, until, before, after</i> nebo <i lang="en">unless</i> za hlavní a přímo ji doplňuje, pište ji běžně bez čárky, zatímco v češtině tuto hranici vět označujeme čárkou.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">We’ll wait here until the bus arrives.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">We’ll wait here, until the bus arrives.</em></p>
+    </div>
+    <p class="cz">Česky „Počkáme tady, dokud autobus nepřijede.“</p>
+    <p><i lang="en">We stayed inside because it was raining.</i> odpovídá přímo na otázku, proč jsme zůstali uvnitř. Čárkou před <i lang="en">because</i> můžete důvod podat jako poznámku navíc. U záporné věty může čárka pomoci určit, zda popíráte samotný děj, nebo uvedený důvod.</p>
+    <p><strong>Obojí je správně.</strong> V následujících příkladech se mění význam.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">I didn’t leave, because I was worried.</em> <span class="cz">Měl jsem obavy, a proto jsem zůstal.</span></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">I didn’t leave because I was worried. I left because the building was closing.</em> <span class="cz">Odešel jsem kvůli zavírací době. Zápor se vztahuje k domnělému důvodu, tedy k mým obavám.</span></p>
+    </div>
+    <p>Bez čárky může být první věta druhého příkladu sama o sobě dvojznačná. Pomůže doplnit skutečný důvod nebo větu přeformulovat.</p>
+    <p><strong>Obojí je správně.</strong> U <i lang="en">although</i> nebo <i lang="en">though</i> použijte čárku, chcete-li vyznačit výraznější protiklad. Bez čárky věta plyne jako jeden celek.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">We went for a walk although it was cold.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">We went for a walk, although it was cold.</em></p>
+    </div>
+    <p>U <i lang="en">whereas</i> („zatímco“) čárka často zvýrazňuje protiklad, například <i lang="en">I prefer tea, whereas my brother prefers coffee.</i> <strong>Obojí je správně.</strong> V krátkém a přehledném srovnání může věta plynout i bez čárky, třeba <i lang="en">I prefer tea whereas my brother prefers coffee.</i></p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/subordinating-conjunctions">Cambridge · vedlejší věty</a> <a href="https://dictionary.cambridge.org/grammar/british-grammar/although-and-though">Cambridge · <i lang="en">although</i> a <i lang="en">though</i></a> <a href="https://dictionary.cambridge.org/dictionary/english/whereas">Cambridge Dictionary · <i lang="en">whereas</i> s čárkou i bez ní</a> <a href="https://style.mla.org/commas-with-because/">MLA · čárka u <i lang="en">because</i></a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · čárky, bod 2</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+
+  <article id="vedlejsi-pred">
+    <h3>Nejdřív podmínka nebo čas, potom hlavní věta</h3>
+    <p>Po úvodní vedlejší větě obvykle dejte čárku, aby byl stejně jako v češtině zřetelný začátek hlavní věty.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">If the weather gets worse this afternoon, we’ll stay at home.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">If the weather gets worse this afternoon we’ll stay at home.</em></p>
+    </div>
+    <p><strong>Obojí je správně.</strong> U velmi krátké a jasné úvodní věty připouští Cambridge obě možnosti, například <i lang="en">If it rains, we’ll stay in.</i> i <i lang="en">If it rains we’ll stay in.</i> Ve školní eseji je čárka dobrá výchozí volba.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · čárky mezi větami</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · čárky, bod 2</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+
+  <article id="spolecny-podmet">
+    <h3>Dvě slovesa se společným podmětem</h3>
+    <p>Pokud <i lang="en">and</i> nebo <i lang="en">but</i> spojuje dvě slovesa se stejným podmětem uvedeným jen jednou, v běžné anglické větě čárku vynechte, zatímco v češtině ji před „ale“ v protikladu píšeme.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">She opened the window and waved.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">She opened the window, and waved.</em> <span class="cz">Prosté spojení dvou dějů.</span></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">He called but didn’t leave a message.</em></p>
+    </div>
+    <p class="cz">Česky „Zavolal, ale nezanechal vzkaz.“</p>
+    <p>V delším nebo složitějším spojení může čárka pomoci, pokud potřebujete vyznačit pauzu nebo zabránit chybnému čtení.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · stejný podmět</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · společný podmět, bod 13</a> <a href="https://www.chicagomanualofstyle.org/help-tools/what-s-new.html">Chicago · výjimky, § 6.24</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · spojení větných členů</a></p>
+  </article>
+
+  <article id="dve-hlavni">
+    <h3>Dvě samostatné věty se spojkou</h3>
+    <p>Když <i lang="en">and, but, or, so</i> nebo <i lang="en">yet</i> spojuje dvě hlavní věty, můžete hranici vět vyznačit čárkou před spojkou, zatímco české pravidlo rozlišuje hlavně vztah mezi větami, třeba prosté přidání s „a“ a protiklad s „ale“.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">It was getting dark, so we took a shortcut through the park.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">It was getting dark so, we took a shortcut through the park.</em></p>
+    </div>
+    <p><strong>Obojí je správně.</strong> U krátkých a těsně spojených vět se můžete setkat s <i lang="en">I called, but no one answered.</i> i <i lang="en">I called but no one answered.</i> Pro AmE je čárka podle Purdue OWL výchozí. Některé americké příručky připouštějí vynechání u velmi krátkých vět a v BrE je vynechání běžnější zejména před <i lang="en">and, but</i> a <i lang="en">or</i>. U delších vět čárka pomáhá najít hranici.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · různé podměty</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · čárky, bod 1</a> <a href="https://developers.google.com/style/commas">Google · krátké hlavní věty</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+</section>
+
+<section id="doplneni">
+  <h2>Když přidáváte doplňující informaci</h2>
+
+  <article id="neurcujici">
+    <h3>Už víte která? Neurčující vztažná věta</h3>
+    <p><strong>Neurčující vztažná věta</strong> přidá informaci o někom nebo o něčem, co už je určené, například <i lang="en">which was closed yesterday</i> přidá údaj o jediné školní knihovně.</p>
+    <p>Doplňující větu s <i lang="en">who, which</i> nebo <i lang="en">where</i> oddělte čárkami (uprostřed věty z obou stran), protože v angličtině čárky ukazují, že jde o doplněk, zatímco v češtině je mají určující i neurčující vedlejší věty.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Our school library, which was closed yesterday, opens at nine.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Our school library, which was closed yesterday opens at nine.</em></p>
+    </div>
+    <p>V neurčující větě <i lang="en">that</i> použít nemůžete. Doplňující <i lang="en">where</i> funguje podobně jako „kde“, třeba <i lang="en">We met at the library, where we could talk quietly.</i></p>
+    <p><strong>Obojí je správně.</strong> V <i lang="en">The students who had finished the test could leave.</i> směli odejít ti, kdo test dokončili. V <i lang="en">The students, who had finished the test, could leave.</i> mohli odejít všichni žáci, o kterých je řeč. Část mezi čárkami dodává, že test už dokončili.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/relative-clauses-defining-and-">Cambridge · vztažné věty</a> <a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · čárky a <i lang="en">where</i></a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+
+  <article id="which-cela-veta">
+    <h3><i lang="en">Which</i> komentuje celou předchozí větu</h3>
+    <p>Před <i lang="en">which</i> napište čárku, když komentuje celou předchozí událost, podobně jako v češtině před „což“.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">She passed the exam, which surprised us.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">She passed the exam which surprised us.</em> <span class="cz">Pokud nás překvapilo, že zkoušku zvládla.</span></p>
+    </div>
+    <p class="cz">Česky „Zkoušku zvládla, což nás překvapilo.“</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/relative-clauses_2">Cambridge · odkaz na celou větu</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · vztažné věty</a></p>
+  </article>
+
+  <article id="pristavek">
+    <h3>Druhé pojmenování téže věci neboli přístavek</h3>
+    <p><strong>Přístavek</strong> říká totéž jiným pojmenováním, třeba <i lang="en">the oak</i> a <i lang="en">our oldest tree</i> označují jeden strom.</p>
+    <p>Přístavek, který přidává informaci o už známé věci, oddělte čárkami jako v češtině a spojení potřebné k určení věci pište těsně bez čárek jako české „román Duna“.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The oak, our oldest tree, survived the storm.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The oak, our oldest tree survived the storm.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The novel Dune is set in the far future.</em> <span class="cz">Název říká, který román myslíme.</span></p>
+    </div>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/apposition">Cambridge · přístavek</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · přístavek a těsný přívlastek</a></p>
+  </article>
+
+  <article id="participium">
+    <h3>Přechodníková vazba na začátku věty</h3>
+    <p><strong>Přechodníková neboli participiální vazba</strong> je v těchto příkladech zkrácený popis dalšího děje bez vlastního podmětu, například <i lang="en">Walking home</i> znamená „když jsem šel domů“, pokud hlavní věta pokračuje <i lang="en">I saw a fox</i>.</p>
+    <p>Pokud na začátku věty takto popíšete další děj, oddělte celý úvod čárkou jako v českém překladu s „když“ nebo „poté co“.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Walking home after the match, I saw a fox.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Walking home after the match I saw a fox.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Having finished the test early, she left.</em> <span class="cz">Nejdřív dokončila test, potom odešla.</span></p>
+    </div>
+    <p>Podmět hlavní věty vykonává i děj z úvodu. V prvním příkladu jsem šel domů a lišku jsem viděl já.</p>
+    <p class="sources"><a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · úvodní vazby, bod 2</a> <a href="https://learnenglish.britishcouncil.org/free-resources/grammar/c1/participle-clauses">British Council · zkrácené vazby</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí</a></p>
+  </article>
+</section>
+
+<section id="spojovaci-vyrazy">
+  <h2><i lang="en">However</i> a další spojovací výrazy</h2>
+
+  <article id="uvodni-vyrazy">
+    <h3>Na začátku věty</h3>
+    <p>Po úvodním výrazu jako <i lang="en">However</i> („ovšem“), <i lang="en">Therefore, In addition, Moreover</i> nebo <i lang="en">On the other hand</i> obvykle dejte čárku, protože angličtina tak odděluje odkaz na předchozí myšlenku, zatímco po českém „proto“ nebo „navíc“ se čárka automaticky nepíše.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">However, the results were disappointing.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">However the results were disappointing.</em></p>
+    </div>
+    <p>Za úvodní částí s <i lang="en">to</i> je čárka také, ať sděluje účel jako české „Abyste získali místo…“ nebo postoj mluvčího jako „Upřímně řečeno…“.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">To get a seat near the front, come early.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">To get a seat near the front come early.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">To be honest, I didn’t enjoy the film.</em></p>
+    </div>
+    <p><strong>Obojí je správně.</strong> Po krátkém časovém výrazu, třeba <i lang="en">today</i> („dnes“), obvykle stačí <i lang="en">Today we start a new chapter.</i> Čárkou můžete úvod zvýraznit jako v <i lang="en">Today, we start a new chapter.</i></p>
+    <p class="sources"><a href="https://www.griffith.ox.ac.uk/gri/Editorial_Style.pdf#page=10">Oxford · úvodní výrazy a krátké úvody</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/commas_after_introductions.html">Purdue OWL · úvody a výjimky</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · vsuvky a úvodní výrazy</a></p>
+  </article>
+
+  <article id="however-uvnitr">
+    <h3>Uvnitř věty a na hranici dvou vět</h3>
+    <p>Když <i lang="en">however, for example, in fact</i> nebo <i lang="en">therefore</i> vložíte jako samostatný komentář doprostřed věty, oddělte jej dvěma čárkami, podobně jako českou vsuvku, tedy poznámku vloženou do věty.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The plan, however, failed.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The plan, however failed.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Some birds, for example penguins, cannot fly.</em></p>
+    </div>
+    <p>Pokud <i lang="en">however</i> („ovšem“) uvádí druhou samostatnou větu, dejte před něj středník nebo tečku a za něj čárku, protože angličtina tu potřebuje výraznější hranici než čeština ve spojení „Byla levná, ovšem rozbila se.“</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The lamp was cheap; however, it broke.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The lamp was cheap, however, it broke.</em></p>
+    </div>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · vložené výrazy</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/commas_vs_semicolons.html">Purdue OWL · čárka a středník</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · vsuvky a přístavky</a></p>
+  </article>
+
+  <article id="however-jakkoli">
+    <h3><i lang="en">However</i> ve významu „jakkoli“</h3>
+    <p>Když <i lang="en">however</i> znamená „jakkoli“ a patří ke slovu jako <i lang="en">hard</i> nebo <i lang="en">careful</i>, dejte čárku až za celou úvodní vedlejší větu, stejně jako v českém „Ať se snažil sebevíc, neuspěl.“</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">However hard he tried, he failed.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">However, hard he tried, he failed.</em></p>
+    </div>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/however">Cambridge · <i lang="en">however</i> ve významu „jakkoli“</a> <a href="https://prirucka.ujc.cas.cz/?id=150">ÚJČ · souvětí s „ať“</a></p>
+  </article>
+</section>
+
+<section id="vycty-a-rec">
+  <h2>Výčty, oslovení a přímá řeč</h2>
+
+  <article id="oxfordska-carka">
+    <h3>Tři nebo více položek ve výčtu</h3>
+    <p>V seznamu tří a více položek jako v češtině oddělujte čárkou položky bez spojky, ale v angličtině můžete přidat i <strong>oxfordskou čárku</strong> před poslední <i lang="en">and</i> nebo <i lang="en">or</i>, třeba za slovem <i lang="en">milk</i> v první větě.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">We bought bread, milk, and eggs.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">We bought bread milk and eggs.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">We bought bread, milk and eggs.</em></p>
+    </div>
+    <p><strong>Obojí je správně.</strong> Oxfordská čárka je běžná v AmE a ve svém knižním stylu ji zpravidla vyžaduje i britské Oxford University Press. Britská příručka University of Oxford i americká Associated Press ji u jednoduchých výčtů obvykle vynechávají. Držte se stylu zadání a v jednom textu pište výčty jednotně. Pokud je výčet dvojznačný, pomůže čárka nebo jiné pořadí položek.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · výčet</a> <a href="https://academic.oup.com/pages/for-authors/books/the-book-publishing-process/writing-and-content-preparation/style-and-references">Oxford University Press · pravidla pro knihy</a> <a href="https://www.ox.ac.uk/about/the-university/brand/style-guide/punctuation">University of Oxford · čárky</a> <a href="https://attachments.apstylebook.com/blog_posts/24">Associated Press · výčet</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · výčet</a></p>
+  </article>
+
+  <article id="pridavna-jmena">
+    <h3>Dvě přídavná jména vedle sebe</h3>
+    <p>Stejně jako v češtině pište čárku mezi <strong>souřadná přídavná jména</strong>, tedy dvě samostatné vlastnosti jako <i lang="en">cold</i> a <i lang="en">windy</i>, ale za poslední vlastnost před označením věci už čárka nepatří.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">It was a cold, windy morning.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">It was a cold, windy, morning.</em></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">They live in a white wooden house.</em></p>
+    </div>
+    <p>Zkuste přídavná jména prohodit na <i lang="en">windy, cold</i> nebo spojit pomocí <i lang="en">and</i> jako <i lang="en">cold and windy</i>. Pokud obě zkoušky fungují, patří mezi přídavná jména bez spojky čárka. U <i lang="en">a white wooden house</i> popisuje barva celý dřevěný dům, proto mezi <i lang="en">white</i> a <i lang="en">wooden</i> čárku vynechte.</p>
+    <p class="sources"><a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · přídavná jména, bod 6</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · přívlastky</a></p>
+  </article>
+
+  <article id="osloveni-dovetek">
+    <h3>Oslovení, tázací dovětek a odpověď <i lang="en">yes/no</i></h3>
+    <p><strong>Tázací dovětek</strong> je krátká otázka připojená k větě, třeba <i lang="en">isn’t it?</i> ve smyslu „že?“.</p>
+    <p>Čárkou oddělte oslovení, tázací dovětek a úvodní odpověď <i lang="en">yes</i> nebo <i lang="en">no</i>, protože tvoří samostatné kousky promluvy podobně jako v češtině.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Pass me the ball, coach.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Pass me the ball coach.</em></p>
+    </div>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">It’s late, isn’t it?</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">It’s late isn’t it?</em></p>
+    </div>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Yes, I do.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Yes I do.</em></p>
+    </div>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · čárky při zápisu řeči</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · oslovení a odpověďové částice</a></p>
+  </article>
+
+  <article id="prima-rec">
+    <h3>Přímá řeč a slova jako <i lang="en">she said</i></h3>
+    <p><strong>Přímá řeč</strong> zachycuje přesně vyslovená slova, třeba <i lang="en">“I’m tired.”</i>, a <strong>uvozovací věta</strong> doplňuje, kdo je řekl, třeba <i lang="en">she said</i>.</p>
+    <p>Ve školním dialogu po <i lang="en">She said</i> před přímou řečí pište čárku, kde čeština používá dvojtečku, a když <i lang="en">she said</i> následuje za sdělením jako <i lang="en">I’m tired</i>, napište čárku před koncové uvozovky stejně jako v češtině.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">She said, “I’m tired.”</em> <span class="cz">Běžný zápis dialogu v BrE i AmE.</span></p>
+    </div>
+    <p><strong>Obojí je správně podle zvyklostí textu.</strong> Ve školním dialogu použijte čárku jako v ukázce výše. Britská příručka University of Sussex při citování používá i zápis bez čárky, například <i lang="en">She said “I’m tired.”</i></p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">“I’m tired,” she said.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">“I’m tired”, she said.</em> <span class="cz">Takto se čárka v běžném dialogu nepíše.</span></p>
+    </div>
+    <p><strong>Obojí je správně.</strong> BrE připouští jednoduché <i lang="en">‘I’m tired,’ she said.</i> i dvojité uvozovky. Některé britské příručky dávají přednost jednoduchým, v AmE jsou obvyklé dvojité. V běžném dialogu čárka v obou případech patří dovnitř. Pokud přímá řeč končí otázkou nebo zvoláním, použijte otazník nebo vykřičník, například <i lang="en">“Are you tired?” she asked.</i> Dvojtečka se hodí k uvedení delšího citátu.</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/reporting-clauses">Cambridge · uvozovky a přímá řeč</a> <a href="https://www.ox.ac.uk/about/the-university/brand/style-guide/punctuation">University of Oxford · uvozovky</a> <a href="https://www.sussex.ac.uk/informatics/punctuation/quotes/marks">University of Sussex · citát bez čárky před uvozovkami</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · citace, bod 10</a> <a href="https://prirucka.ujc.cas.cz/?id=162">ÚJČ · uvozovky</a></p>
+  </article>
+</section>
+
+<section id="zapis">
+  <h2>Čísla, data, místa a dopisy</h2>
+
+  <article id="cisla">
+    <h3>Tisíce a desetinná čísla</h3>
+    <p>V běžném anglickém zápisu čárka odděluje skupiny tisíců a tečka označuje desetinná místa, zatímco v češtině k tomu slouží mezera a desetinná čárka.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Sales rose by 3.5% to 1,200 units.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Sales rose by 3,5% to 1.200 units.</em></p>
+    </div>
+    <p class="cz">Česky „Prodej vzrostl o 3,5&nbsp;% na 1&nbsp;200 kusů.“</p>
+    <p class="sources"><a href="https://dictionary.cambridge.org/grammar/british-grammar/commas">Cambridge · zápis čísel</a> <a href="https://prirucka.ujc.cas.cz/?id=791">ÚJČ · členění čísel</a></p>
+  </article>
+
+  <article id="data">
+    <h3>Datum s měsícem vypsaným slovem</h3>
+    <p>V běžném BrE je datum v pořadí den, měsíc, rok bez čárky jako v češtině, ale v obvyklém AmE začněte měsícem, oddělte rok čárkou a v pokračující větě uzavřete údaj čárkou i za rokem.</p>
+    <p><strong>Obojí je správně.</strong> Zvolte zápis podle varianty angličtiny nebo stylu textu.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The meeting on 12 November 2026 starts at nine.</em> <span class="cz">BrE</span></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">The meeting on November 12, 2026, starts at nine.</em> <span class="cz">AmE</span></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">The meeting on November 12, 2026 starts at nine.</em> <span class="cz">Chybí druhá čárka v AmE.</span></p>
+    </div>
+    <p class="sources"><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/dates">Cambridge · data</a> <a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · data, bod 9</a> <a href="https://prirucka.ujc.cas.cz/?id=810">ÚJČ · kalendářní datum</a></p>
+  </article>
+
+  <article id="mista">
+    <h3>Město a země nebo stát</h3>
+    <p>Když v anglické větě uvedete hned za městem zemi nebo stát, oddělte doplňující údaj čárkou a při pokračování věty jej čárkou i uzavřete, zatímco čeština běžně použije spojení s předložkami, třeba „v Birminghamu v Anglii“.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Birmingham, England, has several universities.</em></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Birmingham, England has several universities.</em></p>
+    </div>
+    <p class="sources"><a href="https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html">Purdue OWL · zeměpisná jména, bod 9</a> <a href="https://prirucka.ujc.cas.cz/?id=151">ÚJČ · doplňující údaje a příslovečná určení</a></p>
+  </article>
+
+  <article id="dopisy">
+    <h3>Oslovení a závěrečný pozdrav v dopise</h3>
+    <p>Interpunkci na samostatném řádku oslovení a závěrečného pozdravu zvolte podle anglické dopisové zvyklosti, zatímco v českém úředním dopise je po oslovení čárka a po pouhém „S pozdravem“ žádné znaménko.</p>
+    <div class="examples">
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Dear Ms [surname],</em> a <em lang="en">Yours sincerely,</em> <span class="cz">BrE, oslovení příjmením.</span></p>
+      <p><strong class="tag ok"><span aria-hidden="true">✓</span> Správně</strong> <em lang="en">Dear Ms. [surname]:</em> a <em lang="en">Sincerely,</em> <span class="cz">Formální obchodní dopis v AmE.</span></p>
+      <p><strong class="tag bad"><span aria-hidden="true">✗</span> Chybně</strong> <em lang="en">Dear Ms. [surname]:</em> a <em lang="en">Sincerely:</em> <span class="cz">V této úpravě po pozdravu patří čárka.</span></p>
+    </div>
+    <p><strong>Obojí je správně.</strong> V BrE použijte na obou řádcích čárku nebo vynechte obě znaménka, například <i lang="en">Dear Ms [surname]</i> a <i lang="en">Yours sincerely</i>. V americkém obchodním dopise je běžná uvedená dvojtečka a čárka. Existuje i americká úprava bez znamének na obou řádcích. Máte-li šablonu dopisu, držte se jejího stylu.</p>
+    <p class="sources"><a href="https://assets.cambridge.org/052165/4122/sample/0521654122WS.pdf#page=5">Cambridge · britský dopis bez čárek</a> <a href="https://learnenglish.britishcouncil.org/sites/podcasts/files/LearnEnglish-EfE-Unit%204-Support_Pack.pdf#page=1">British Council · formální britské oslovení a závěr s čárkami</a> <a href="https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/basic_business_letters/">Purdue OWL · americký obchodní dopis</a> <a href="https://prirucka.ujc.cas.cz/?id=850">ÚJČ · oslovení a závěrečný pozdrav</a></p>
+  </article>
+</section>
+
+<section id="kontrola">
+  <h2>Rychlá kontrola při opravování</h2>
+  <div class="box">
+    <ul class="checklist">
+      <li><strong>Mohou obě části stát samy jako věty?</strong> Pokud je spojuje jen čárka, zkuste tečku, středník nebo vhodnou spojku, třeba <i lang="en">and</i>, <i lang="en">but</i> nebo <i lang="en">so</i>. <a href="#comma-splice">Dvě samostatné věty</a></li>
+      <li><strong>Změní se po vypuštění vztažné věty to, koho nebo co máte na mysli?</strong> Pokud ano, pište bez čárek. Jestliže jen ubude poznámka o téže osobě či věci, oddělte ji čárkami. <a href="#urcujici">Určující věta</a> · <a href="#neurcujici">Neurčující věta</a></li>
+      <li><strong>Přenesli jste čárku z češtiny?</strong> Prověřte, co ve větě dělá <i lang="en">that, where, what, if, why, to, than</i> nebo <i lang="en">as</i>. Třeba u <i lang="en">where</i> rozhoduje, zda uvádí nepřímou otázku, nebo doplňující informaci o místě. <a href="#neprima-otazka">Nepřímá otázka</a> · <a href="#neurcujici">Neurčující věta</a></li>
+      <li><strong>Jde o volbu stylu?</strong> Při opravování uznejte obě uvedené podoby, pokud odpovídají větě a zadání. Týká se to například oxfordské čárky, krátkých úvodů, čárky před <i lang="en">and, but, or</i> u krátkých hlavních vět a volby uvozovek. Za krátký úvod tu považujte jednoslovný údaj o čase (<i lang="en">Today</i>) nebo podmínkovou či časovou větu tvořenou jen spojkou, podmětem a slovesem (<i lang="en">If it rains</i>), pokud i bez čárky jasně poznáte, kde začíná hlavní věta. <a href="#oxfordska-carka">Výčet</a> · <a href="#uvodni-vyrazy">Časový údaj</a> · <a href="#vedlejsi-pred">Úvodní věta</a> · <a href="#dve-hlavni">Věty se spojkou</a> · <a href="#prima-rec">Přímá řeč</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="cviceni">
+  <h2>Cvičení</h2>
+  <p>Opravte čárky. V úlohách 4 a 8 použijte i středník. Slova ani jejich pořadí neměňte. Řiďte se poznámkami u vět a každou opravu zdůvodněte.</p>
+  <p class="muted screen-only">Potom rozbalte řešení pod větou.</p>
+  <ol class="practice">
+    <li>
+      <p><em lang="en">I think, that the answer is right.</em></p>
+      <details>
+        <summary>Řešení 1</summary>
+        <div>
+          <p><em lang="en">I think that the answer is right.</em></p>
+          <p>Část s <i lang="en">that</i> přímo říká, co si myslím. <a href="#that">Před <i lang="en">that</i></a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">The keys, that open this door, are in the drawer.</em></p>
+      <details>
+        <summary>Řešení 2</summary>
+        <div>
+          <p><em lang="en">The keys that open this door are in the drawer.</em></p>
+          <p>Část s <i lang="en">that</i> vybírá klíče, které otevírají právě tyto dveře. <a href="#urcujici">Určující věta</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">Do you know, where the bus stops?</em></p>
+      <details>
+        <summary>Řešení 3</summary>
+        <div>
+          <p><em lang="en">Do you know where the bus stops?</em></p>
+          <p>Před <i lang="en">where</i> čárka není, protože <i lang="en">where the bus stops</i> doplňuje sloveso <i lang="en">know</i>. Otazník patří celé větě začínající <i lang="en">Do you know</i>. <a href="#neprima-otazka">Nepřímá otázka</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">The hall was full, we waited outside.</em> <span class="cz">Opravte větu pomocí středníku.</span></p>
+      <details>
+        <summary>Řešení 4</summary>
+        <div>
+          <p><em lang="en">The hall was full; we waited outside.</em></p>
+          <p>Obě části mohou stát samy jako věty. Středník je oddělí a ukáže, že spolu významově souvisejí. <a href="#comma-splice">Dvě samostatné věty</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">The noise from the classroom upstairs, woke us up.</em> <span class="cz">Odstraňte jednu čárku.</span></p>
+      <details>
+        <summary>Řešení 5</summary>
+        <div>
+          <p><em lang="en">The noise from the classroom upstairs woke us up.</em></p>
+          <p>Podmět končí slovem <i lang="en">upstairs</i> a patří ke slovesu <i lang="en">woke</i>. <a href="#podmet">Dlouhý podmět</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">When the lights went out and the music stopped everyone fell silent.</em> <span class="cz">Doplňte jednu čárku.</span></p>
+      <details>
+        <summary>Řešení 6</summary>
+        <div>
+          <p><em lang="en">When the lights went out and the music stopped, everyone fell silent.</em></p>
+          <p>Světla zhasla a hudba přestala hrát. Oba děje patří do úvodu s <i lang="en">when</i>. Čárka ho uzavírá před <i lang="en">everyone fell silent</i>. <a href="#vedlejsi-pred">Vedlejší věta na začátku</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">Our town hall which was built in 1908 is open to visitors.</em> <span class="cz">Rok stavby jen doplňuje informaci o jediné radnici ve městě.</span></p>
+      <details>
+        <summary>Řešení 7</summary>
+        <div>
+          <p><em lang="en">Our town hall, which was built in 1908, is open to visitors.</em></p>
+          <p>Rok stavby jen doplňuje informaci o radnici a vloženou větu ohraničují dvě čárky. <a href="#neurcujici">Neurčující věta</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">I saved the file, however, I forgot to send it.</em> <span class="cz">Použijte středník a slovem <i lang="en">however</i> uveďte druhou část.</span></p>
+      <details>
+        <summary>Řešení 8</summary>
+        <div>
+          <p><em lang="en">I saved the file; however, I forgot to send it.</em></p>
+          <p><i lang="en">However</i> uvádí druhou samostatnou větu. Středník patří před <i lang="en">however</i> a čárka za něj. <a href="#however-uvnitr">Spojovací výrazy</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">We packed water, sandwiches and apples.</em> <span class="cz">Použijte zápis s oxfordskou čárkou.</span></p>
+      <details>
+        <summary>Řešení 9</summary>
+        <div>
+          <p><em lang="en">We packed water, sandwiches, and apples.</em></p>
+          <p>V požadovaném stylu píšeme čárku i před posledním <i lang="en">and</i> ve výčtu. <a href="#oxfordska-carka">Oxfordská čárka</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">“I found it” she said.</em> <span class="cz">Použijte běžný zápis dialogu.</span></p>
+      <details>
+        <summary>Řešení 10</summary>
+        <div>
+          <p><em lang="en">“I found it,” she said.</em></p>
+          <p>Slova <i lang="en">she said</i> následují za přímou řečí, která je tu obyčejným sdělením. Čárka patří dovnitř uvozovek. <a href="#prima-rec">Přímá řeč</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">On March 14 2026 the team played its final match.</em> <span class="cz">Použijte americký zápis.</span></p>
+      <details>
+        <summary>Řešení 11</summary>
+        <div>
+          <p><em lang="en">On March 14, 2026, the team played its final match.</em></p>
+          <p>V americkém zápisu měsíc–den–rok oddělte rok čárkou. Věta pokračuje, takže je tu i čárka za rokem. <a href="#data">Datum</a></p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <p><em lang="en">Having checked all the answers twice she handed in the test.</em> <span class="cz">Dvakrát si zkontrolovala odpovědi.</span></p>
+      <details>
+        <summary>Řešení 12</summary>
+        <div>
+          <p><em lang="en">Having checked all the answers twice, she handed in the test.</em></p>
+          <p>Popis kontroly končí slovem <i lang="en">twice</i>. Čárka ho oddělí od hlavního děje, tedy od odevzdání testu. <a href="#participium">Přechodníková vazba</a></p>
+        </div>
+      </details>
+    </li>
+  </ol>
+</section>
 </main>
-<p class="inkrema-verze"><small>Beta, verze z 19. 11. 2026 (91244b0) · Navrhla AI (Claude), zkontroloval Gemini Argon proti Cambridge Grammar, Purdue OWL a ÚJČ</small></p>
+<p class="inkrema-verze"><small>Beta, verze z 13. 12. 2026 (2f3aea8) · Přepracovala AI (ChatGPT) podle připomínek učitele a žáků, zkontrolovala AI (jiný model ChatGPT a Claude) podle příruček Cambridge, Purdue OWL, Oxfordu a ÚJČ</small></p>
 </body>
 </html>
